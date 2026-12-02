@@ -12,7 +12,7 @@ This repository provides template files to search a CollectionBuilder-CSV collec
 
 CollectionBuilder's search page uses [lunr.js](https://lunrjs.com/) with its English settings. lunr removes every character that is not a Latin letter or digit from the ends of each word, and kanji, kana and hangul are not, so a Chinese, Japanese or Korean query finds **nothing**, even when it is an exact title. The browse page's filter box does find exact text, but not text written another way (旧字体 and 新字体, hiragana and katakana, full-width letters).
 
-This add-on replaces both with the rules of the [cjk_index](https://github.com/nakamura196/cjk_index) gem ([RubyGems](https://rubygems.org/gems/cjk_index)):
+This add-on replaces both with the rules of the [cjk_index](https://github.com/nakamura196/cjk_index) gem ([RubyGems](https://rubygems.org/gems/cjk_index)). A copy of its Jekyll plugin comes with the add-on, in `_plugins/`, so the `Gemfile` does not change:
 
 - **Search page**: the search index is built when the site is built, from the fields marked `index` in `_data/config-search.csv`. Chinese, Japanese and Korean text matches anywhere inside a field (大學 finds 東京帝國大學), with no dictionary. The matched part of each result is marked.
 - **Browse page**: the filter box compares text with the same rules. Date ranges, sorting and facets work as before.
@@ -28,6 +28,7 @@ This cb-add-on contains:
 | `_includes/js/lunr-cjk-js.html` | search page script: loads the prebuilt index, shows results like the stock page, with the matches marked |
 | `_layouts/browse-cjk.html` | browse page layout: the `browse` layout, with the script below |
 | `_includes/js/browse-cjk-js.html` | browse page script: CollectionBuilder's own `js/browse-js.html`, unchanged, then a CJK-aware text comparison for the filter box |
+| `_plugins/cjk_index/` | builds the search index when the site is built: a copy of the cjk_index gem's Jekyll plugin, with its variant tables and licenses (see its `README.md`). Do not edit; replace the folder to update |
 
 The stock `search` and `browse` layouts and their scripts are not changed. Switching back is one line per page.
 
@@ -38,7 +39,7 @@ Add to CB-CSV project:
 - Start a CollectionBuilder-CSV project (or use your existing one!).
 - Download this add-on to your computer (click "Code" > "Download ZIP", then unzip package).
 - Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
-- Make the edits in [Changes to Existing Files](#changes-to-existing-files) below (`Gemfile`, `pages/search.md`, `pages/browse.md`), then run `bundle install`.
+- Make the edits in [Changes to Existing Files](#changes-to-existing-files) below (`pages/search.md`, `pages/browse.md`). Nothing to install: the `Gemfile` stays as it is.
 
 Build the site as usual. The build log shows a line like `cjk_index: assets/cjk-index/search.json (39 documents)`.
 
@@ -100,22 +101,17 @@ For variants of your own (local forms, 異体字 in your catalog), add a file na
 
 ## Changes to Existing Files
 
-1. `Gemfile`, at the end:
+1. `pages/search.md`: `layout: search` → `layout: search-cjk`
 
-   ```ruby
-   # CJK search: search index at build time (cjk-search_cb-add-on)
-   group :jekyll_plugins do
-     gem 'cjk_index', '~> 1.1', require: 'cjk_index/jekyll'
-   end
-   ```
+2. `pages/browse.md`: `layout: browse` → `layout: browse-cjk`
 
-   On a CollectionBuilder-CSV site (`_data/config-search.csv` present), the plugin automatically builds `assets/cjk-index/search.json` and `assets/cjk-index/cjk-index.js` from CollectionBuilder's own settings (the `index` fields of `_data/config-search.csv`, and `search-child-objects` in `_data/theme.yml`), with `variants: [ja]`. Edit `_config.yml` only if you want to add Chinese or custom variant tables (see [Variant Forms](#variant-forms)).
+On a CollectionBuilder-CSV site (`_data/config-search.csv` present), the plugin in `_plugins/cjk_index/` automatically builds `assets/cjk-index/search.json` and `assets/cjk-index/cjk-index.js` from CollectionBuilder's own settings (the `index` fields of `_data/config-search.csv`, and `search-child-objects` in `_data/theme.yml`), with `variants: [ja]`. Edit `_config.yml` only if you want to add Chinese or custom variant tables (see [Variant Forms](#variant-forms)).
 
-2. `pages/search.md`: `layout: search` → `layout: search-cjk`
+To switch back, change the two `layout:` lines back. To remove the add-on completely, also delete `_plugins/cjk_index/`.
 
-3. `pages/browse.md`: `layout: browse` → `layout: browse-cjk`
+If you installed an earlier version of this add-on, your `Gemfile` has `gem 'cjk_index'` lines. Remove them (and run `bundle install`) when you copy `_plugins/cjk_index/`: otherwise Jekyll loads the plugin twice and prints a page of "already initialized constant" warnings.
 
-To switch back, change the two `layout:` lines back. The `Gemfile` lines do no harm if left.
+Updating: replace `_plugins/cjk_index/` with the folder from a newer version of this add-on. The folder's `README.md` names the cjk_index version it was copied from.
 
 ## Example
 
@@ -125,4 +121,4 @@ To switch back, change the two `layout:` lines back. The `Gemfile` lines do no h
 
 Code: MIT (see [LICENSE](LICENSE)).
 Documentation (this README and README.ja.md): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-The cjk_index gem is MIT; its variant tables come from Unicode (Unicode License v3), OpenCC (Apache-2.0) and hypua (Unlicense), see its [NOTICE](https://github.com/nakamura196/cjk_index/blob/main/NOTICE).
+The copy of cjk_index in `_plugins/cjk_index/` is MIT; its variant tables come from Unicode (Unicode License v3), OpenCC (Apache-2.0) and hypua (Unlicense), see `_plugins/cjk_index/NOTICE`.

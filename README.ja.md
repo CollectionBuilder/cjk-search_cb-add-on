@@ -12,7 +12,7 @@ CollectionBuilder-CSV のコレクションを、日本語・中国語・韓国�
 
 CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語の設定で使っています。lunr は語の両端からラテン文字・数字以外の文字を取り除きます。漢字・かな・ハングルはすべて取り除かれるので、日本語・中国語・韓国語で検索すると、題名そのものを入れても **1 件も出ません**。一覧（Browse）ページの絞り込み欄は、書かれたとおりの文字列なら見つけますが、書き方の違うもの（旧字体と新字体、ひらがなとカタカナ、全角の英数字）は見つけません。
 
-このアドオンは、この 2 つを [cjk_index](https://github.com/nakamura196/cjk_index) gem（[RubyGems](https://rubygems.org/gems/cjk_index)）の規則に置き換えます。
+このアドオンは、この 2 つを [cjk_index](https://github.com/nakamura196/cjk_index) gem（[RubyGems](https://rubygems.org/gems/cjk_index)）の規則に置き換えます。その Jekyll プラグインの写しを `_plugins/` に同梱しているので、`Gemfile` は変えません。
 
 - **検索ページ**: サイトのビルド時に、`_data/config-search.csv` で `index` にした項目から検索用の索引を作ります。日中韓の文字は、項目のどこにあっても当たります（「大學」で「東京帝國大學」が当たる）。辞書は使いません。結果の一致箇所に印を付けます。
 - **一覧ページ**: 絞り込み欄の文字の比べ方を同じ規則にします。日付の範囲、並べ替え、ファセットは今までどおりです。
@@ -28,6 +28,7 @@ CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語
 | `_includes/js/lunr-cjk-js.html` | 検索ページのスクリプト。作っておいた索引を読み、元のページと同じ形で結果を出し、一致箇所に印を付ける |
 | `_layouts/browse-cjk.html` | 一覧ページのレイアウト。`browse` レイアウトに下のスクリプトを付けたもの |
 | `_includes/js/browse-cjk-js.html` | 一覧ページのスクリプト。CollectionBuilder 本体の `js/browse-js.html` をそのまま読み込み、絞り込み欄の文字の比べ方だけを日中韓に対応したものに差し替える |
+| `_plugins/cjk_index/` | サイトのビルドのときに検索の索引を作る。cjk_index gem の Jekyll プラグインの写しで、異体字の表とライセンスも含む（中の `README.md` を参照）。編集しない。更新はフォルダごと入れ替える |
 
 本体の `search`・`browse` レイアウトとそのスクリプトは変えません。元に戻すときは、ページごとに 1 行を戻すだけです。
 
@@ -38,7 +39,7 @@ CB-CSV のプロジェクトに足す:
 - CollectionBuilder-CSV のプロジェクトを始めます（今あるものでもかまいません）。
 - このアドオンを手元に落とします（「Code」>「Download ZIP」を押して展開）。
 - アドオンの中身を、「README.md」「README.ja.md」「LICENSE」を除いてすべてコピーし、CollectionBuilder-CSV のプロジェクトに貼り付けます。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に加わります（今あるプロジェクトのファイルは消したり上書きしたりしないでください）。
-- 下の [既存ファイルの変更](#既存ファイルの変更changes-to-existing-files) の編集（`Gemfile`、`pages/search.md`、`pages/browse.md`）をしてから、`bundle install` を実行します。
+- 下の [既存ファイルの変更](#既存ファイルの変更changes-to-existing-files) の編集（`pages/search.md`、`pages/browse.md`）をします。インストールするものはありません。`Gemfile` はそのままです。
 
 いつもどおりビルドします。ビルドの記録に `cjk_index: assets/cjk-index/search.json (39 documents)` のような行が出ます。
 
@@ -100,22 +101,17 @@ cjk_index:
 
 ## 既存ファイルの変更（Changes to Existing Files）
 
-1. `Gemfile` の末尾に:
+1. `pages/search.md`: `layout: search` → `layout: search-cjk`
 
-   ```ruby
-   # CJK search: search index at build time (cjk-search_cb-add-on)
-   group :jekyll_plugins do
-     gem 'cjk_index', '~> 1.1', require: 'cjk_index/jekyll'
-   end
-   ```
+2. `pages/browse.md`: `layout: browse` → `layout: browse-cjk`
 
-   CollectionBuilder-CSV のサイト（`_data/config-search.csv` があるサイト）では、CollectionBuilder 自身の設定（`_data/config-search.csv` の `index` の項目と、`_data/theme.yml` の `search-child-objects`）から、`variants: [ja]` で `assets/cjk-index/search.json` と `assets/cjk-index/cjk-index.js` が自動で作られます。中国語の繁簡や独自の異体字表を足すときだけ `_config.yml` を編集します（[異体字の扱い](#異体字の扱い)）。
+CollectionBuilder-CSV のサイト（`_data/config-search.csv` があるサイト）では、`_plugins/cjk_index/` のプラグインが、CollectionBuilder 自身の設定（`_data/config-search.csv` の `index` の項目と、`_data/theme.yml` の `search-child-objects`）から、`variants: [ja]` で `assets/cjk-index/search.json` と `assets/cjk-index/cjk-index.js` を自動で作ります。中国語の繁簡や独自の異体字表を足すときだけ `_config.yml` を編集します（[異体字の扱い](#異体字の扱い)）。
 
-2. `pages/search.md`: `layout: search` → `layout: search-cjk`
+元に戻すときは、2 つの `layout:` の行を戻します。アドオンをすっかり外すときは、`_plugins/cjk_index/` も消します。
 
-3. `pages/browse.md`: `layout: browse` → `layout: browse-cjk`
+このアドオンの以前の版を入れたサイトでは、`Gemfile` に `gem 'cjk_index'` の行があります。`_plugins/cjk_index/` をコピーするときに、その行を消して `bundle install` を実行してください。残すと Jekyll がプラグインを 2 回読み込み、「already initialized constant」の警告を大量に出します。
 
-元に戻すときは、2 つの `layout:` の行を戻します。`Gemfile` の行は残しておいても害はありません。
+更新するときは、`_plugins/cjk_index/` を新しい版のアドオンのフォルダと入れ替えます。どの版の cjk_index から写したかは、フォルダの中の `README.md` に書いてあります。
 
 ## 使用例（Example）
 
@@ -125,4 +121,4 @@ cjk_index:
 
 コード: MIT（[LICENSE](LICENSE)）。
 文書（この README と README.md）: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja)。
-cjk_index gem は MIT です。異体字の表は Unicode（Unicode License v3）、OpenCC（Apache-2.0）、hypua（Unlicense）に由来します。[NOTICE](https://github.com/nakamura196/cjk_index/blob/main/NOTICE) を参照してください。
+`_plugins/cjk_index/` にある cjk_index の写しは MIT です。異体字の表は Unicode（Unicode License v3）、OpenCC（Apache-2.0）、hypua（Unlicense）に由来します。`_plugins/cjk_index/NOTICE` を参照してください。
