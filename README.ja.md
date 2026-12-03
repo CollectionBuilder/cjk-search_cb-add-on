@@ -38,7 +38,7 @@ CB-CSV のプロジェクトに足す:
 
 - CollectionBuilder-CSV のプロジェクトを始めます（今あるものでもかまいません）。
 - このアドオンを手元に落とします（「Code」>「Download ZIP」を押して展開）。
-- アドオンの中身を、「README.md」「README.ja.md」「CLAUDE.md」「LICENSE」を除いてすべてコピーし、CollectionBuilder-CSV のプロジェクトに貼り付けます。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に加わります（今あるプロジェクトのファイルは消したり上書きしたりしないでください）。
+- アドオンの中身を、「README.md」「README.ja.md」「CLAUDE.md」「LICENSE」と「.github」フォルダを除いてすべてコピーし、CollectionBuilder-CSV のプロジェクトに貼り付けます。フォルダ構成は CB-CSV と同じなので、新しいファイルが正しい場所に加わります（今あるプロジェクトのファイルは消したり上書きしたりしないでください）。
 - 下の [既存ファイルの変更](#既存ファイルの変更changes-to-existing-files) の編集（`pages/search.md`、`pages/browse.md`）をします。インストールするものはありません。`Gemfile` はそのままです。
 
 いつもどおりビルドします。ビルドの記録に `cjk_index: assets/cjk-index/search.json (39 documents)` のような行が出ます。
@@ -115,7 +115,7 @@ CollectionBuilder-CSV のサイト（`_data/config-search.csv` があるサイ�
 
 ## 直しの送り先（Where to Send Fixes）
 
-`_plugins/cjk_index/` は、gem の [cjk_index](https://github.com/nakamura196/cjk_index) の Jekyll プラグインの写しです。版はそのフォルダの `README.md` にあります。プラグインの直しは、ここではなく cjk_index に送ってください（issue か pull request）。ここの写しは、gem の `script/vendor_jekyll.rb` で更新します。
+`_plugins/cjk_index/` は、gem の [cjk_index](https://github.com/nakamura196/cjk_index) の Jekyll プラグインの写しです。版はそのフォルダの `README.md` にあります。プラグインの直しは、ここではなく cjk_index に送ってください（issue か pull request）。ここの写しは、gem の `script/vendor_jekyll.rb` で更新します。プルリクエストのたびに、`copies` のワークフロー（`.github/workflows/copies.yml`）が、写しがその版の gem と同じかを確かめます。
 
 ## 使用例（Example）
 
