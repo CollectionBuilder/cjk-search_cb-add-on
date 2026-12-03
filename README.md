@@ -38,7 +38,7 @@ Add to CB-CSV project:
 
 - Start a CollectionBuilder-CSV project (or use your existing one!).
 - Download this add-on to your computer (click "Code" > "Download ZIP", then unzip package).
-- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
+- Copy all contents in the add-on (all files and folders except "README.md", "README.ja.md", "CLAUDE.md" and "LICENSE") and paste into your CollectionBuilder-CSV project. The folder structure in this add-on should match up with your CB-CSV template, adding new files in the correct places (do not delete or overwrite anything in your existing CB project!).
 - Make the edits in [Changes to Existing Files](#changes-to-existing-files) below (`pages/search.md`, `pages/browse.md`). Nothing to install: the `Gemfile` stays as it is.
 
 Build the site as usual. The build log shows a line like `cjk_index: assets/cjk-index/search.json (39 documents)`.
@@ -112,6 +112,10 @@ To switch back, change the two `layout:` lines back. To remove the add-on comple
 If you installed an earlier version of this add-on, your `Gemfile` has `gem 'cjk_index'` lines. Remove them (and run `bundle install`) when you copy `_plugins/cjk_index/`: otherwise Jekyll loads the plugin twice and prints a page of "already initialized constant" warnings.
 
 Updating: replace `_plugins/cjk_index/` with the folder from a newer version of this add-on. The folder's `README.md` names the cjk_index version it was copied from.
+
+## Where to Send Fixes
+
+`_plugins/cjk_index/` is a copy of the [cjk_index](https://github.com/nakamura196/cjk_index) gem's Jekyll plugin; its `README.md` names the version. Please send fixes to the plugin to cjk_index (issue or pull request), not here. The copy here is updated from the gem with its `script/vendor_jekyll.rb`.
 
 ## Example
 
