@@ -25,7 +25,7 @@ CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語
 | ファイル | 役割 |
 | --- | --- |
 | `_layouts/search-cjk.html` | 検索ページのレイアウト。`search` レイアウトと同じで、検索のしかたの説明を日中韓向けにしたもの |
-| `_includes/js/lunr-cjk-js.html` | 検索ページのスクリプト。作っておいた索引を読み、元のページと同じ形で結果を出し、一致箇所に印を付ける |
+| `_includes/js/lunr-cjk-js.html` | 検索ページのスクリプト。作っておいた索引を読み、元のページと同じ形で結果を出し、一致箇所に印を付ける。各資料のサムネイル（無ければ形式のアイコン）も出す |
 | `_layouts/browse-cjk.html` | 一覧ページのレイアウト。`browse` レイアウトに下のスクリプトを付けたもの |
 | `_includes/js/browse-cjk-js.html` | 一覧ページのスクリプト。CollectionBuilder 本体の `js/browse-js.html` をそのまま読み込み、絞り込み欄の文字の比べ方だけを日中韓に対応したものに差し替える |
 | `_plugins/cjk_index/` | サイトのビルドのときに検索の索引を作る。cjk_index gem の Jekyll プラグインの写しで、異体字の表とライセンスも含む（中の `README.md` を参照）。編集しない。更新はフォルダごと入れ替える |
