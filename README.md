@@ -25,7 +25,7 @@ This cb-add-on contains:
 | File | What it does |
 | --- | --- |
 | `_layouts/search-cjk.html` | search page layout: the `search` layout, with search options for CJK text |
-| `_includes/js/lunr-cjk-js.html` | search page script: loads the prebuilt index, shows results like the stock page, with the matches marked |
+| `_includes/js/lunr-cjk-js.html` | search page script: loads the prebuilt index, shows results like the stock page, with the matches marked and each item's thumbnail (or an icon for its format) |
 | `_layouts/browse-cjk.html` | browse page layout: the `browse` layout, with the script below |
 | `_includes/js/browse-cjk-js.html` | browse page script: CollectionBuilder's own `js/browse-js.html`, unchanged, then a CJK-aware text comparison for the filter box |
 | `_plugins/cjk_index/` | builds the search index when the site is built: a copy of the cjk_index gem's Jekyll plugin, with its variant tables and licenses (see its `README.md`). Do not edit; replace the folder to update |
